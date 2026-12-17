@@ -345,6 +345,140 @@
   </div>
 </section>
 
+
+<section id="demo">
+  <div class="wrap">
+    <div class="secnum">See it work</div>
+    <h2 style="font-size:clamp(48px,6vw,84px);max-width:860px">Watch a missed call <span style="color:var(--accent)">become a booking.</span></h2>
+    <p style="color:var(--muted);font-size:20px;max-width:680px;margin:24px 0 0">Pick your trade and press play. This is the exact flow your customers get, in under a minute.</p>
+    <div class="demo-trades" role="tablist" aria-label="Choose your trade">
+      <button type="button" class="demo-trade active" data-trade="plumber">Plumber</button>
+      <button type="button" class="demo-trade" data-trade="hvac">HVAC</button>
+      <button type="button" class="demo-trade" data-trade="barber">Barber</button>
+      <button type="button" class="demo-trade" data-trade="dentist">Dentist</button>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-phone">
+        <div class="demo-phone-head"><span id="demoBiz">Mike's Plumbing</span><span class="demo-clock" id="demoClock">6:42 PM</span></div>
+        <div class="demo-screen" id="demoScreen" aria-live="polite"></div>
+        <button type="button" class="btn btn-primary demo-play" id="demoPlay">▶ Play the demo</button>
+      </div>
+      <div class="demo-calc">
+        <h3>What are missed calls costing you?</h3>
+        <label>Missed calls per week <output id="calcCallsOut">6</output></label>
+        <input type="range" id="calcCalls" min="1" max="40" value="6">
+        <label>Average job value <output id="calcJobOut">$350</output></label>
+        <input type="range" id="calcJob" min="40" max="2000" step="10" value="350">
+        <label>Callers who book elsewhere <output id="calcLostOut">60%</output></label>
+        <input type="range" id="calcLost" min="10" max="100" step="5" value="60">
+        <div class="calc-result">
+          <div><span class="k">Lost per month</span><span class="v" id="calcMonth">$5,460</span></div>
+          <div><span class="k">Lost per year</span><span class="v" id="calcYear">$65,520</span></div>
+        </div>
+        <p class="fineprint">Even saving one job a month pays for the system many times over. The $500 pilot is credited toward your first month.</p>
+        <a class="btn btn-primary" href="#start">Start with the free audit</a>
+      </div>
+    </div>
+    <div class="demo-after">
+      <h3>And after the booking?</h3>
+      <div class="after-grid">
+        <div class="after-cell"><div class="n">NO-SHOW</div><p>Customer misses the appointment? An automatic text offers the next open slot before they call someone else.</p></div>
+        <div class="after-cell"><div class="n">JOB DONE</div><p>Work finished? A review request goes out while the customer is still happy, not three weeks later.</p></div>
+        <div class="after-cell"><div class="n">QUIET LEAD</div><p>Quote sent, no reply? A polite follow-up lands two days later, in your name, without you chasing.</p></div>
+      </div>
+      <p class="fineprint" style="margin-top:18px">All set up for you. Nothing to learn, no dashboard to manage.</p>
+    </div>
+  </div>
+  <style>
+    .demo-trades{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 26px}
+    .demo-trade{background:transparent;border:2px solid var(--line);color:var(--muted);font:700 16px Inter,sans-serif;padding:12px 22px;cursor:pointer}
+    .demo-trade.active{border-color:var(--accent);color:var(--ink);background:var(--card)}
+    .demo-grid{display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:start}
+    .demo-phone{border:1px solid var(--line);background:var(--card);padding:22px}
+    .demo-phone-head{display:flex;justify-content:space-between;font-weight:700;margin-bottom:16px}
+    .demo-clock{color:var(--muted);font-weight:600}
+    .demo-screen{min-height:340px;display:flex;flex-direction:column;gap:10px}
+    .demo-msg{max-width:88%;padding:12px 14px;font-size:15px;line-height:1.45;opacity:0;transform:translateY(8px);transition:all .45s ease}
+    .demo-msg.show{opacity:1;transform:none}
+    .demo-msg.sys{align-self:center;background:var(--bg2);border:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+    .demo-msg.out{align-self:flex-end;background:var(--accent);color:#fff}
+    .demo-msg.in{align-self:flex-start;background:var(--bg2);border:1px solid var(--line)}
+    .demo-msg.win{align-self:center;background:transparent;border:2px solid var(--lime);color:var(--lime);font-weight:800;text-align:center}
+    .demo-play{width:100%;margin-top:18px;cursor:pointer}
+    .demo-calc{border:1px solid var(--line);background:var(--card);padding:30px 32px}
+    .demo-calc h3{font-size:34px;margin-bottom:22px}
+    .demo-calc label{display:flex;justify-content:space-between;font-weight:600;font-size:16px;margin:18px 0 8px}
+    .demo-calc output{color:var(--accent);font-weight:800}
+    .demo-calc input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+    .calc-result{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin:26px 0 18px}
+    .calc-result>div{padding:22px 24px}
+    .calc-result>div+div{border-left:1px solid var(--line);background:var(--accent)}
+    .calc-result .k{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+    .calc-result>div+div .k{color:#ffd9c7}
+    .calc-result .v{font:800 44px/1.1 "Barlow Condensed",sans-serif}
+    .demo-after{margin-top:44px}
+    .demo-after h3{font-size:38px;margin-bottom:22px}
+    .after-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+    .after-cell{padding:28px 26px;border-left:1px solid var(--line)}
+    .after-cell:first-child{border-left:0}
+    .after-cell .n{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+    .after-cell p{margin:0;color:var(--muted);font-size:16px}
+    @media(max-width:900px){.demo-grid{grid-template-columns:1fr}.after-grid{grid-template-columns:1fr}.after-cell{border-left:0;border-top:1px solid var(--line)}.after-cell:first-child{border-top:0}}
+  </style>
+  <script>
+  (function(){
+    var scripts={
+      plumber:{biz:"Mike's Plumbing",job:"burst pipe under the kitchen sink",slot:"tomorrow 9:00 AM"},
+      hvac:{biz:"CoolAir HVAC",job:"AC stopped cooling upstairs",slot:"today 4:30 PM"},
+      barber:{biz:"Sharp Cuts Barbers",job:"haircut and beard trim",slot:"Saturday 11:00 AM"},
+      dentist:{biz:"BrightSmile Dental",job:"tooth pain, needs a check-up",slot:"tomorrow 10:15 AM"}
+    };
+    var current='plumber', timers=[];
+    var screen=document.getElementById('demoScreen'), play=document.getElementById('demoPlay'), biz=document.getElementById('demoBiz');
+    function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+    function addMsg(cls,text,delay){
+      timers.push(setTimeout(function(){
+        var d=document.createElement('div');d.className='demo-msg '+cls;d.textContent=text;
+        screen.appendChild(d);requestAnimationFrame(function(){d.classList.add('show');});
+      },delay));
+    }
+    function run(){
+      clearTimers();screen.innerHTML='';
+      var s=scripts[current];
+      addMsg('sys','📞 Incoming call — you are on a job and cannot answer',300);
+      addMsg('sys','Call missed · 6:42 PM',1600);
+      addMsg('out','Hi, this is '+s.biz+'. Sorry we missed your call — how can we help? Reply here and we will get you booked in.',3000);
+      addMsg('in','Hi, I have a '+s.job+'. Can someone come out?',5600);
+      addMsg('out','Of course. We have '+s.slot+' open. Shall I book you in for that?',8200);
+      addMsg('in','Yes please, that works.',10600);
+      addMsg('out','Booked for '+s.slot+'. We will text you a reminder before. See you then!',12600);
+      addMsg('win','✓ Job booked — in under a minute, while you kept working',15000);
+      play.textContent='↻ Play it again';
+    }
+    play.addEventListener('click',run);
+    document.querySelectorAll('.demo-trade').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll('.demo-trade').forEach(function(x){x.classList.remove('active');});
+        b.classList.add('active');current=b.dataset.trade;biz.textContent=scripts[current].biz;
+        clearTimers();screen.innerHTML='';play.textContent='▶ Play the demo';
+      });
+    });
+    var calls=document.getElementById('calcCalls'),job=document.getElementById('calcJob'),lost=document.getElementById('calcLost');
+    function fmt(n){return '$'+Math.round(n).toLocaleString('en-US');}
+    function calc(){
+      document.getElementById('calcCallsOut').textContent=calls.value;
+      document.getElementById('calcJobOut').textContent=fmt(+job.value);
+      document.getElementById('calcLostOut').textContent=lost.value+'%';
+      var month=calls.value*4.33*job.value*(lost.value/100);
+      document.getElementById('calcMonth').textContent=fmt(month);
+      document.getElementById('calcYear').textContent=fmt(month*12);
+    }
+    [calls,job,lost].forEach(function(el){el.addEventListener('input',calc);});
+    calc();
+  })();
+  </script>
+</section>
+
 <section id="trades">
   <div class="wrap">
     <div class="secnum">03 — Who we help</div>
