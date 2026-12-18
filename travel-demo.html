@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Booking Page Demo — Never Miss Calls</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo of a flight and hotel search page with WhatsApp enquiry capture for travel agencies.">
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e13;--bg2:#10151d;--card:#141a24;--line:#232c3a;--ink:#f4f6f8;--muted:#9aa6b4;--accent:#f05a28;--accent-deep:#c74315;--lime:#bfe25f;--sky:#57b8e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;font-size:17px;line-height:1.6}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.topline{height:6px;background:var(--accent)}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:.98;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+header{padding:26px 0;border-bottom:1px solid var(--line)}header .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.logo{font:800 28px "Barlow Condensed",sans-serif;text-transform:uppercase}.logo span{color:var(--accent)}
+.badge{border:1px solid var(--accent);color:#ffb59d;padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hero{padding:70px 0 54px}.hero h1{font-size:clamp(52px,8vw,96px);max-width:860px}.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:20px;max-width:700px;margin:24px 0 0}
+.panel{background:var(--card);border:1px solid var(--line);padding:28px;margin:38px 0}
+.tabs{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.tab{background:transparent;border:2px solid var(--line);color:var(--ink);padding:10px 22px;font:700 16px Inter,sans-serif;cursor:pointer}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+input,select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:14px;font:500 16px Inter,sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;text-decoration:none;font-weight:700;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;font-size:16px}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-deep)}
+.btn-wa{background:#1faa55;border-color:#1faa55;color:#fff}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.results{display:none;margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.result{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px solid var(--line);padding:18px;margin-bottom:12px;background:var(--bg2)}
+.result b{font-size:18px}.result .meta{color:var(--muted);font-size:15px}.price{font:800 34px "Barlow Condensed",sans-serif;color:var(--lime)}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
+section{padding:64px 0;border-top:1px solid var(--line)}section h2{font-size:clamp(40px,6vw,68px);margin-bottom:18px}section h2 span{color:var(--accent)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:34px}
+.col{padding:30px;border-left:1px solid var(--line)}.col:first-child{border-left:0}
+.col .n{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:var(--accent);margin-bottom:14px}
+.col h3{font-size:28px;margin-bottom:10px}.col p{margin:0;color:var(--muted);font-size:16px}
+.offer{border:1px solid var(--accent);background:var(--card);padding:34px;margin-top:34px}
+.offer .big{font:800 54px "Barlow Condensed",sans-serif}.offer p{color:var(--muted);max-width:720px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.col{border-left:0;border-top:1px solid var(--line)}.col:first-child{border-top:0}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="wrap">
+<div class="logo">Skyline Travels <span>(Demo Agency)</span></div>
+<div class="badge">Demo page — not a live agency</div>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<h1>Your visitors search flights here. <span>Not on Skyscanner.</span></h1>
+<p>This is a working demo of the booking page we install on a travel agency website: flight and hotel search under your brand, plus WhatsApp enquiry capture for people who want a human.</p>
+
+<div class="panel" id="searchPanel">
+<div class="tabs">
+<button class="tab active" id="tabFlights" type="button">Flights</button>
+<button class="tab" id="tabHotels" type="button">Hotels</button>
+</div>
+
+<form id="flightForm">
+<div class="grid">
+<div><label for="from">From</label><input id="from" value="London (LHR)" required></div>
+<div><label for="to">To</label><input id="to" value="Islamabad (ISB)" required></div>
+<div><label for="depart">Depart</label><input id="depart" type="date" required></div>
+<div><label for="pax">Travellers</label><select id="pax"><option>1 adult</option><option>2 adults</option><option>2 adults, 1 child</option><option>Family of 4</option></select></div>
+</div>
+<div class="actions"><button class="btn btn-primary" type="submit">Search flights</button></div>
+</form>
+
+<form id="hotelForm" style="display:none">
+<div class="grid">
+<div><label for="city">Destination</label><input id="city" value="Dubai" required></div>
+<div><label for="checkin">Check-in</label><input id="checkin" type="date" required></div>
+<div><label for="nights">Nights</label><select id="nights"><option>2 nights</option><option selected>3 nights</option><option>5 nights</option><option>7 nights</option></select></div>
+<div><label for="guests">Guests</label><select id="guests"><option>1 guest</option><option selected>2 guests</option><option>Family</option></select></div>
+</div>
+<div class="actions"><button class="btn btn-primary" type="submit">Search hotels</button></div>
+</form>
+
+<div class="results" id="results"></div>
+<p class="note">Demo note: results below are sample data to show the layout. On a client site, live prices come from Travelpayouts/Aviasales partners and booking completes on the airline or hotel site. Commission on completed bookings goes to the agency account.</p>
+</div>
+
+<div class="actions">
+<a class="btn btn-wa" id="waEnquiry" href="https://wa.me/923035544889?text=Hi%2C%20I%20saw%20the%20travel%20booking%20page%20demo.%20I%20want%20this%20for%20my%20agency." target="_blank" rel="noopener">WhatsApp enquiry</a>
+<a class="btn" href="#how">How it works</a>
+</div>
+<p class="note">Try it: search above, then tap WhatsApp enquiry. On your site, that message lands on your agency number with the route and dates already filled in.</p>
+</div>
+</div>
+
+<section id="how"><div class="wrap">
+<h2>What your agency <span>gets</span></h2>
+<div class="cols">
+<div class="col"><div class="n">01</div><h3>Search under your brand</h3><p>A booking page on your own subdomain, your logo and colours. Visitors stay with you instead of leaving to the big comparison sites.</p></div>
+<div class="col"><div class="n">02</div><h3>Enquiries you would miss</h3><p>WhatsApp enquiry button with route and dates pre-filled, plus missed-call text-back. After-hours visitors leave a message instead of disappearing.</p></div>
+<div class="col"><div class="n">03</div><h3>Commission is yours</h3><p>Your agency owns the affiliate account. Completed flight and hotel bookings pay commission to you. We only build and maintain the page.</p></div>
+</div>
+
+<div class="offer">
+<div class="big">Pilot: $299 for the first 3 agencies</div>
+<p>Booking search page on your subdomain, WhatsApp enquiry capture, your branding, two revisions, live in 5 days, 30 days support. Half to start, half on delivery. Honest note: affiliate commission is small, roughly 1% on flights and around 4% on hotels. The real value is enquiries captured that you currently lose.</p>
+<div class="actions">
+<a class="btn btn-primary" href="https://wa.me/923035544889?text=Hi%20Saqib%2C%20I%20want%20the%20%24299%20travel%20booking%20page%20pilot%20for%20my%20agency." target="_blank" rel="noopener">Claim a pilot spot</a>
+<a class="btn" href="mailto:saqibnaseer077@gmail.com?subject=Travel%20booking%20page%20pilot">Email Saqib</a>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+Demo by Never Miss Calls. Skyline Travels is a fictional demo agency. Sample prices shown are not live fares and cannot be booked. On client sites, search and prices are provided by Travelpayouts/Aviasales partners; bookings complete with the airline, hotel or travel provider, whose terms apply.
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date();const plus=d=>{const x=new Date(today);x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)};
+$('depart').value=plus(21);$('checkin').value=plus(14);
+let mode='flights';
+function setMode(m){mode=m;$('tabFlights').classList.toggle('active',m==='flights');$('tabHotels').classList.toggle('active',m==='hotels');$('flightForm').style.display=m==='flights'?'block':'none';$('hotelForm').style.display=m==='hotels'?'block':'none';$('results').style.display='none'}
+$('tabFlights').onclick=()=>setMode('flights');$('tabHotels').onclick=()=>setMode('hotels');
+function wa(text){$('waEnquiry').href='https://wa.me/923035544889?text='+encodeURIComponent(text)}
+function show(html){const r=$('results');r.innerHTML=html;r.style.display='block';r.scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('flightForm').onsubmit=e=>{e.preventDefault();const f=$('from').value,t=$('to').value,d=$('depart').value,p=$('pax').value;
+wa('Hi, I saw the travel booking page demo. Example enquiry: flight '+f+' to '+t+' on '+d+' for '+p+'.');
+show('<h3 style="font-size:30px;margin-bottom:16px">Sample results: '+f+' to '+t+'</h3>'+
+[['Direct, 7h 55m','Departs 21:40, arrives 09:35 +1','$612'],['1 stop, 10h 20m','Departs 14:05, arrives 05:25 +1','$548'],['1 stop, 12h 10m','Departs 09:30, arrives 02:40 +1','$499']].map(x=>'<div class="result"><div><b>'+x[0]+'</b><div class="meta">'+x[1]+' · '+p+' · sample fare</div></div><div class="price">'+x[2]+'</div></div>').join('')+
+'<p class="note">On a live client page these rows carry real prices and a Book button to the airline or agency site.</p>')};
+$('hotelForm').onsubmit=e=>{e.preventDefault();const c=$('city').value,d=$('checkin').value,n=$('nights').value,g=$('guests').value;
+wa('Hi, I saw the travel booking page demo. Example enquiry: hotel in '+c+' from '+d+', '+n+', '+g+'.');
+show('<h3 style="font-size:30px;margin-bottom:16px">Sample hotels: '+c+'</h3>'+
+[['City Centre Hotel','4 star · breakfast included · free cancellation','$86 / night'],['Marina View Suites','5 star · sea view · pay at property','$142 / night'],['Budget Stay Inn','3 star · near metro · free cancellation','$54 / night']].map(x=>'<div class="result"><div><b>'+x[0]+'</b><div class="meta">'+x[1]+' · '+n+' · sample rate</div></div><div class="price">'+x[2]+'</div></div>').join('')+
+'<p class="note">On a live client page these rows carry real prices and a Book button to the hotel provider.</p>')};
+</script>
+</body>
+</html>
